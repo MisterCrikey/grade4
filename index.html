@@ -193,6 +193,45 @@ iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
 .ssub{margin:0;font-size:17px;opacity:.8}
 #secret iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
 .sexit{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;gap:8px;z-index:2}
+
+/* ===== SECRET LOADING SCREEN: DANCING CAT ===== */
+.scatstage{position:relative;width:min(560px,86vw);height:178px;--roam:min(120px,26vw)}
+.scatmove{position:absolute;left:50%;bottom:0;width:140px;margin-left:-70px;animation:scatroam 6s ease-in-out infinite}
+.scatdance{transform-origin:50% 100%;animation:scathop .5s ease-in-out infinite alternate}
+.scatdance svg{width:140px;height:auto;display:block;filter:drop-shadow(0 0 12px rgba(255,255,255,.55))}
+@keyframes scatroam{
+  0%{transform:translateX(calc(var(--roam)*-1)) scaleX(1)}
+  49%{transform:translateX(var(--roam)) scaleX(1)}
+  50%{transform:translateX(var(--roam)) scaleX(-1)}
+  99%{transform:translateX(calc(var(--roam)*-1)) scaleX(-1)}
+  100%{transform:translateX(calc(var(--roam)*-1)) scaleX(1)}}
+@keyframes scathop{from{transform:translateY(0) rotate(-5deg) scale(1,.95)}to{transform:translateY(-18px) rotate(5deg) scale(.97,1.04)}}
+.c-head{transform-origin:100px 130px;animation:chead .5s ease-in-out infinite alternate}
+.c-earl{transform-origin:60px 55px;animation:cear .25s ease-in-out infinite alternate}
+.c-earr{transform-origin:140px 55px;animation:cear .25s ease-in-out infinite alternate-reverse}
+.c-eyes{transform-origin:100px 92px;animation:cblink 3s infinite}
+.c-tail{transform-origin:132px 190px;animation:ctail .4s ease-in-out infinite alternate}
+.c-arml{transform-origin:70px 150px;animation:carml .5s ease-in-out infinite alternate}
+.c-armr{transform-origin:130px 150px;animation:carmr .5s ease-in-out infinite alternate}
+.c-legl{transform-origin:82px 200px;animation:cleg .5s ease-in-out infinite alternate}
+.c-legr{transform-origin:118px 200px;animation:cleg .5s ease-in-out infinite alternate-reverse}
+@keyframes chead{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes cear{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes cblink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ctail{from{transform:rotate(-15deg)}to{transform:rotate(20deg)}}
+@keyframes carml{from{transform:rotate(10deg)}to{transform:rotate(140deg)}}
+@keyframes carmr{from{transform:rotate(-140deg)}to{transform:rotate(-10deg)}}
+@keyframes cleg{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.scatsp{position:absolute;bottom:40px;font-size:26px;opacity:0;animation:sfloat 2.4s ease-out infinite;pointer-events:none}
+@keyframes sfloat{0%{transform:translateY(20px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-70px) rotate(25deg) scale(1.2);opacity:0}}
+.sjp{margin:0;font:900 clamp(26px,6.5vw,58px)/1.2 "Hiragino Maru Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",var(--font);letter-spacing:.04em}
+.sjp span{display:inline-block;text-shadow:0 0 10px currentColor;animation:srainbow 1.2s linear infinite,sblinkop .8s steps(1) infinite,sbounce .6s ease-in-out infinite alternate}
+@keyframes srainbow{0%{color:#ff2d95}20%{color:#ffd400}40%{color:#2dff7a}60%{color:#2de2ff}80%{color:#8a4dff}100%{color:#ff2d95}}
+@keyframes sblinkop{0%,49%{opacity:1}50%,100%{opacity:.25}}
+@keyframes sbounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.swelcome{margin:0;font-size:clamp(16px,3.5vw,22px);font-weight:700;text-shadow:0 0 12px #8a4dff;animation:swpulse 1.4s ease-in-out infinite alternate}
+@keyframes swpulse{from{opacity:.6}to{opacity:1}}
+
 /* ===== DOCK ===== */
 #dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;padding:10px 16px;max-width:94vw;overflow-x:auto;z-index:9998;
   border-radius:22px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.25));
@@ -246,7 +285,7 @@ iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
 const SITE = {
   name: "Grade 4’s Unit Article Hub",
   welcome: "Open a folder, then open a file. You can drag windows, resize them from the corner, and place them side by side.",
-  practicePassword: "sharingtheplanet",   //  the password to open the practice games
+  practicePassword: "sharingtheplanet2026",   //  the password to open the practice games
   // animal sounds: mp3 files in sounds/blabla
   mouse: {
     dragRounds: 8,    // how many "Feed the..." puzzles in level 1 (12 is the most so it doesnt get boring)
@@ -1131,13 +1170,59 @@ function openSecretCode(){
   ], {w:480, center:true});
 }
 
+/* ---- the dancing chibi cat + blinking Japanese text for the loading screen ---- */
+function catSVG(){
+  const S = 'fill="#fff3e6" stroke="#3b2a3a" stroke-width="3" stroke-linejoin="round"';
+  return `<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A dancing chibi cat">
+  <g class="c-tail"><path d="M132 190 C175 195 185 150 165 135" fill="none" stroke="#3b2a3a" stroke-width="16" stroke-linecap="round"/>
+    <path d="M132 190 C175 195 185 150 165 135" fill="none" stroke="#fff3e6" stroke-width="10" stroke-linecap="round"/></g>
+  <g class="c-legl"><ellipse cx="82" cy="205" rx="14" ry="9" ${S}/></g>
+  <g class="c-legr"><ellipse cx="118" cy="205" rx="14" ry="9" ${S}/></g>
+  <ellipse cx="100" cy="168" rx="30" ry="32" ${S}/>
+  <ellipse cx="100" cy="176" rx="16" ry="18" fill="#ffd9e6"/>
+  <g class="c-arml"><ellipse cx="68" cy="162" rx="9" ry="17" transform="rotate(20 68 162)" ${S}/></g>
+  <g class="c-armr"><ellipse cx="132" cy="162" rx="9" ry="17" transform="rotate(-20 132 162)" ${S}/></g>
+  <g class="c-head">
+    <g class="c-earl"><path d="M48 62 L44 14 L90 42 Z" ${S}/><path d="M55 54 L53 28 L78 42 Z" fill="#ffb3cc"/></g>
+    <g class="c-earr"><path d="M152 62 L156 14 L110 42 Z" ${S}/><path d="M145 54 L147 28 L122 42 Z" fill="#ffb3cc"/></g>
+    <ellipse cx="100" cy="88" rx="60" ry="50" ${S}/>
+    <path d="M100 40 L100 54 M87 42 L90 54 M113 42 L110 54" stroke="#ffb066" stroke-width="4" stroke-linecap="round"/>
+    <g class="c-eyes">
+      <ellipse cx="74" cy="92" rx="12" ry="15" fill="#2b1b3a"/><ellipse cx="74" cy="98" rx="8" ry="7" fill="#6a4cff" opacity=".8"/>
+      <circle cx="70" cy="85" r="5" fill="#fff"/><circle cx="79" cy="100" r="2.5" fill="#fff"/>
+      <ellipse cx="126" cy="92" rx="12" ry="15" fill="#2b1b3a"/><ellipse cx="126" cy="98" rx="8" ry="7" fill="#6a4cff" opacity=".8"/>
+      <circle cx="122" cy="85" r="5" fill="#fff"/><circle cx="131" cy="100" r="2.5" fill="#fff"/>
+    </g>
+    <ellipse cx="52" cy="108" rx="9" ry="5" fill="#ff9ec0" opacity=".75"/><ellipse cx="148" cy="108" rx="9" ry="5" fill="#ff9ec0" opacity=".75"/>
+    <path d="M96 104 L104 104 L100 109 Z" fill="#ff7aa5"/>
+    <path d="M100 109 Q94 118 88 111 M100 109 Q106 118 112 111" fill="none" stroke="#3b2a3a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M38 98 L16 94 M38 106 L16 108 M162 98 L184 94 M162 106 L184 108" stroke="#3b2a3a" stroke-width="2" stroke-linecap="round"/>
+  </g></svg>`;
+}
+function catScene(){
+  const stage = h("div", {class:"scatstage"});
+  ["✨","🎵","💖","⭐","🎶","✨"].forEach((s, i) =>
+    stage.append(h("span", {class:"scatsp", "aria-hidden":"true", style:"left:" + (8 + i * 16) + "%;animation-delay:" + (i * .4) + "s"}, s)));
+  const dance = h("div", {class:"scatdance"}); dance.innerHTML = catSVG();
+  stage.append(h("div", {class:"scatmove"}, dance));
+  return stage;
+}
+function jpText(){
+  const txt = "ラザニアが大好きです!!";
+  const p = h("p", {class:"sjp", "aria-label":txt});
+  [...txt].forEach((c, i) => p.append(h("span", {"aria-hidden":"true", style:"animation-delay:" + (-i * .15) + "s," + (-i * .1) + "s," + (-i * .07) + "s"}, c)));
+  return p;
+}
+
 function startSecret(){
   const total = SECRET.seconds * 1000;
   const audio = new Audio(SECRET.sound); audio.loop = true; audio.play().catch(() => {});
   // the soundboard loads quietly in the background while the loading screen runs
   const frame = h("iframe", {src:SECRET.url, title:"Secret soundboard", allow:"autoplay; fullscreen", referrerpolicy:"no-referrer", style:"display:none"});
   const fill = h("div", {class:"sfill"}), pct = h("p", {class:"spct"}, "0%"), sub = h("p", {class:"ssub", "aria-live":"polite"}, "Unlocking…");
-  const loader = h("div", {class:"sload"}, h("p", {class:"sglow"}, "SECRET ACTIVATED"), h("div", {class:"sbar"}, fill), pct, sub);
+  const loader = h("div", {class:"sload"}, h("p", {class:"sglow"}, "SECRET ACTIVATED"), catScene(), jpText(),
+    h("p", {class:"swelcome"}, "This is a secret zone, I’m amazed you got here."),
+    h("div", {class:"sbar"}, fill), pct, sub);
   const exit = h("div", {class:"sexit", hidden:""},
     h("button", {class:"btn light", onclick:() => window.open(SECRET.url, "_blank", "noopener")}, "Open in new tab ↗"),
     h("button", {class:"btn", onclick:() => { clearInterval(timer); audio.pause(); frame.src = "about:blank"; ov.remove(); }}, "✕ Exit secret"));
