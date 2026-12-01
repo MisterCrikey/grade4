@@ -1111,12 +1111,12 @@ function openMouse(){
 }
 
 /* ======== 6d. SECRET AREA ======== */
-// Click the Trash 5 times -> type the arrow code -> 30 second loading screen -> the soundboard opens.
+// Click the Trash 5 times -> type the arrow code -> 15 second loading screen -> the soundboard opens.
 const SECRET = {
   url: "https://mrlucasfa.github.io/soundboard/",
   sound: "sounds/secret.mp3",        // plays (and loops) during the loading screen
-  seconds: 30,                       // how long the loading screen lasts
-  clicks: 5,                         // trash clicks needed
+  seconds: 9,                       // how long the loading screen lasts
+  clicks: 10,                         // trash clicks needed
   clickGap: 2500,                    // ms allowed between trash clicks before the count starts over
   code: ["ArrowUp","ArrowUp","ArrowLeft","ArrowRight","ArrowDown","ArrowLeft","ArrowRight","ArrowDown"]
 };
@@ -1223,7 +1223,8 @@ function startSecret(){
   const loader = h("div", {class:"sload"}, h("p", {class:"sglow"}, "SECRET ACTIVATED"), catScene(), jpText(),
     h("p", {class:"swelcome"}, "This is a secret zone, I’m amazed you got here."),
     h("div", {class:"sbar"}, fill), pct, sub);
-  const exit = h("div", {class:"sexit", hidden:""},
+  // both buttons are visible from the start, during loading and after
+  const exit = h("div", {class:"sexit"},
     h("button", {class:"btn light", onclick:() => window.open(SECRET.url, "_blank", "noopener")}, "Open in new tab ↗"),
     h("button", {class:"btn", onclick:() => { clearInterval(timer); audio.pause(); frame.src = "about:blank"; ov.remove(); }}, "✕ Exit secret"));
   const ov = h("div", {id:"secret", role:"dialog", "aria-label":"Secret area"}, loader, frame, exit);
@@ -1238,7 +1239,7 @@ function startSecret(){
     if (p < 1) return;
     clearInterval(timer);
     const fade = setInterval(() => { audio.volume = Math.max(0, audio.volume - 0.1); if (audio.volume <= 0){ clearInterval(fade); audio.pause(); } }, 80);
-    loader.remove(); frame.style.display = "block"; exit.hidden = false;
+    loader.remove(); frame.style.display = "block";
   }, 100);
 }
 
