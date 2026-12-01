@@ -1095,24 +1095,24 @@ function openSecretCode(){
   if (open.secretcode){ makeWindow("secretcode", "Secret", [], {}); return; }
   if (secretKeyHandler) document.removeEventListener("keydown", secretKeyHandler);
   let pos = 0;
-  const slots = SECRET.code.map(k => h("span", {class:"sslot"}, ARROW[k]));
-  const row = h("div", {class:"scode", "aria-label":"Secret code"}, slots);
-  const msg = h("p", {class:"tmsg", "aria-live":"polite"}, "Type the code with your arrow keys.");
-  const paint = () => slots.forEach((el, i) => el.classList.toggle("on", i < pos));
+  const row = h("div", {class:"scode", style:"min-height:72px", "aria-label":"Secret code"});
+  const msg = h("p", {class:"tmsg", "aria-live":"polite"}, "Type the secret code with your arrow keys.");
+  // the code is never shown: one dot appears for each correct key, like a password box
+  const paint = () => row.replaceChildren(...Array.from({length:pos}, () => h("span", {class:"sslot on"}, "●")));
   const press = key => {
     if (!ARROW[key]) return;
     if (key === SECRET.code[pos]){
       pos++; paint(); row.classList.remove("bad");
-      msg.className = "tmsg"; msg.textContent = pos + " of " + SECRET.code.length;
+      msg.className = "tmsg"; msg.textContent = "Keep going…";
       if (pos === SECRET.code.length){
         document.removeEventListener("keydown", secretKeyHandler); secretKeyHandler = null;
         open.secretcode.querySelector(".dot.x").click();
         startSecret();                                   // runs inside the key press, so the browser allows the sound
       }
     } else {
-      pos = 0; paint(); row.classList.add("bad");
-      msg.className = "tmsg warn"; msg.textContent = "Wrong key! Start again from the first arrow.";
-      setTimeout(() => row.classList.remove("bad"), 500);
+      pos = 0; row.classList.add("bad"); row.replaceChildren(h("span", {class:"sslot"}, "✕"));
+      msg.className = "tmsg warn"; msg.textContent = "Wrong key! Start again from the beginning.";
+      setTimeout(() => { row.classList.remove("bad"); if (pos === 0) paint(); }, 600);
     }
   };
   const padBtn = (cls, key) => h("button", {class:"btn light " + cls, "aria-label":key, onclick:() => press(key)}, ARROW[key]);
@@ -1125,7 +1125,7 @@ function openSecretCode(){
   document.addEventListener("keydown", secretKeyHandler);
   makeWindow("secretcode", "🔐 Secret", [
     h("p", {class:"big", style:"padding:0"}, "🔐 Enter the secret code"),
-    h("p", {class:"soft", style:"text-align:center;margin:0"}, "Use the arrow keys on your keyboard, in this order:"),
+    h("p", {class:"soft", style:"text-align:center;margin:0"}, "Use the arrow keys on your keyboard."),
     row, msg,
     h("p", {class:"soft", style:"text-align:center;font-size:14px;margin:0"}, "No keyboard? Use these buttons:"), pad
   ], {w:480, center:true});
