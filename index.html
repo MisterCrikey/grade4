@@ -172,6 +172,27 @@ iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
 @keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
 .mbubble{position:absolute;transform:translate(-50%,-100%);z-index:25;background:#fff;border:2px solid #6d7b8a;border-radius:14px;padding:4px 12px;font-weight:600;white-space:nowrap}
 .mmenu{position:absolute;z-index:40;display:flex;flex-direction:column;gap:5px;padding:7px;min-width:170px;background:#fff;border:1px solid #6d7b8a;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+/* ===== SECRET AREA ===== */
+.scode{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 0}
+.sslot{width:52px;height:60px;display:grid;place-items:center;font-size:34px;font-weight:700;border-radius:12px;border:2px solid #9aa5b1;background:#f5f8fb;color:var(--text-soft);transition:all .12s}
+.sslot.on{background:linear-gradient(var(--blue-1),var(--blue-3));color:#fff;border-color:var(--blue-edge)}
+.scode.bad .sslot{border-color:#e5392b;background:#ffe0dc;color:#e5392b}
+.spad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,48px);gap:6px;justify-content:center;margin:0 auto}
+.spad .btn{display:grid;place-items:center;font-size:22px;padding:0}
+.spad .u{grid-column:2;grid-row:1}.spad .l{grid-column:1;grid-row:2}.spad .d{grid-column:2;grid-row:2}.spad .r{grid-column:3;grid-row:2}
+#secret{--rainbow:linear-gradient(90deg,#ff2d95,#ffd400,#2dff7a,#2de2ff,#8a4dff,#ff2d95);position:fixed;inset:0;z-index:100000;color:#fff;
+  background:radial-gradient(circle at 50% 40%,#2a0a4a,#05020f 70%)}
+.sload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center}
+.sglow{margin:0;font:900 clamp(34px,9vw,92px)/1.1 var(--font);letter-spacing:.06em;color:transparent;background:var(--rainbow);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:sflow 3s linear infinite,sglow 1.6s ease-in-out infinite alternate}
+@keyframes sflow{to{background-position:200% 0}}
+@keyframes sglow{from{filter:drop-shadow(0 0 8px #ff2d95) drop-shadow(0 0 22px #8a4dff)}to{filter:drop-shadow(0 0 14px #2de2ff) drop-shadow(0 0 42px #ffd400)}}
+.sbar{width:min(560px,86vw);height:22px;border-radius:999px;border:2px solid rgba(255,255,255,.6);overflow:hidden;background:rgba(255,255,255,.1);box-shadow:0 0 24px rgba(138,77,255,.7)}
+.sfill{height:100%;width:0;background:var(--rainbow);background-size:200% 100%;animation:sflow 2s linear infinite}
+.spct{margin:0;font:700 28px var(--font)}
+.ssub{margin:0;font-size:17px;opacity:.8}
+#secret iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.sexit{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;gap:8px;z-index:2}
 /* ===== DOCK ===== */
 #dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;padding:10px 16px;max-width:94vw;overflow-x:auto;z-index:9998;
   border-radius:22px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.25));
@@ -1050,6 +1071,92 @@ function openMouse(){
   showStart();
 }
 
+/* ======== 6d. SECRET AREA ======== */
+// Click the Trash 5 times -> type the arrow code -> 30 second loading screen -> the soundboard opens.
+const SECRET = {
+  url: "https://mrlucasfa.github.io/soundboard/",
+  sound: "sounds/secret.mp3",        // plays (and loops) during the loading screen
+  seconds: 30,                       // how long the loading screen lasts
+  clicks: 5,                         // trash clicks needed
+  clickGap: 2500,                    // ms allowed between trash clicks before the count starts over
+  code: ["ArrowUp","ArrowUp","ArrowLeft","ArrowRight","ArrowDown","ArrowLeft","ArrowRight","ArrowDown"]
+};
+const ARROW = {ArrowUp:"↑", ArrowDown:"↓", ArrowLeft:"←", ArrowRight:"→"};
+let trashClicks = 0, trashTimer = null, secretKeyHandler = null;
+
+function trashClick(){
+  trashClicks++;
+  clearTimeout(trashTimer);
+  trashTimer = setTimeout(() => { trashClicks = 0; }, SECRET.clickGap);
+  if (trashClicks >= SECRET.clicks){ trashClicks = 0; clearTimeout(trashTimer); openSecretCode(); }
+}
+
+function openSecretCode(){
+  if (open.secretcode){ makeWindow("secretcode", "Secret", [], {}); return; }
+  if (secretKeyHandler) document.removeEventListener("keydown", secretKeyHandler);
+  let pos = 0;
+  const slots = SECRET.code.map(k => h("span", {class:"sslot"}, ARROW[k]));
+  const row = h("div", {class:"scode", "aria-label":"Secret code"}, slots);
+  const msg = h("p", {class:"tmsg", "aria-live":"polite"}, "Type the code with your arrow keys.");
+  const paint = () => slots.forEach((el, i) => el.classList.toggle("on", i < pos));
+  const press = key => {
+    if (!ARROW[key]) return;
+    if (key === SECRET.code[pos]){
+      pos++; paint(); row.classList.remove("bad");
+      msg.className = "tmsg"; msg.textContent = pos + " of " + SECRET.code.length;
+      if (pos === SECRET.code.length){
+        document.removeEventListener("keydown", secretKeyHandler); secretKeyHandler = null;
+        open.secretcode.querySelector(".dot.x").click();
+        startSecret();                                   // runs inside the key press, so the browser allows the sound
+      }
+    } else {
+      pos = 0; paint(); row.classList.add("bad");
+      msg.className = "tmsg warn"; msg.textContent = "Wrong key! Start again from the first arrow.";
+      setTimeout(() => row.classList.remove("bad"), 500);
+    }
+  };
+  const padBtn = (cls, key) => h("button", {class:"btn light " + cls, "aria-label":key, onclick:() => press(key)}, ARROW[key]);
+  const pad = h("div", {class:"spad"}, padBtn("u", "ArrowUp"), padBtn("l", "ArrowLeft"), padBtn("d", "ArrowDown"), padBtn("r", "ArrowRight"));
+  secretKeyHandler = e => {
+    if (!open.secretcode){ document.removeEventListener("keydown", secretKeyHandler); secretKeyHandler = null; return; }
+    if (open.secretcode.hidden || !ARROW[e.key] || e.repeat) return;
+    e.preventDefault(); press(e.key);
+  };
+  document.addEventListener("keydown", secretKeyHandler);
+  makeWindow("secretcode", "🔐 Secret", [
+    h("p", {class:"big", style:"padding:0"}, "🔐 Enter the secret code"),
+    h("p", {class:"soft", style:"text-align:center;margin:0"}, "Use the arrow keys on your keyboard, in this order:"),
+    row, msg,
+    h("p", {class:"soft", style:"text-align:center;font-size:14px;margin:0"}, "No keyboard? Use these buttons:"), pad
+  ], {w:480, center:true});
+}
+
+function startSecret(){
+  const total = SECRET.seconds * 1000;
+  const audio = new Audio(SECRET.sound); audio.loop = true; audio.play().catch(() => {});
+  // the soundboard loads quietly in the background while the loading screen runs
+  const frame = h("iframe", {src:SECRET.url, title:"Secret soundboard", allow:"autoplay; fullscreen", referrerpolicy:"no-referrer", style:"display:none"});
+  const fill = h("div", {class:"sfill"}), pct = h("p", {class:"spct"}, "0%"), sub = h("p", {class:"ssub", "aria-live":"polite"}, "Unlocking…");
+  const loader = h("div", {class:"sload"}, h("p", {class:"sglow"}, "SECRET ACTIVATED"), h("div", {class:"sbar"}, fill), pct, sub);
+  const exit = h("div", {class:"sexit", hidden:""},
+    h("button", {class:"btn light", onclick:() => window.open(SECRET.url, "_blank", "noopener")}, "Open in new tab ↗"),
+    h("button", {class:"btn", onclick:() => { clearInterval(timer); audio.pause(); frame.src = "about:blank"; ov.remove(); }}, "✕ Exit secret"));
+  const ov = h("div", {id:"secret", role:"dialog", "aria-label":"Secret area"}, loader, frame, exit);
+  document.body.append(ov);
+
+  const steps = ["Unlocking…", "Decrypting secrets…", "Warming up the speakers…", "Almost there…"];
+  const t0 = Date.now();
+  const timer = setInterval(() => {
+    const p = Math.min(1, (Date.now() - t0) / total);
+    fill.style.width = (p * 100) + "%"; pct.textContent = Math.floor(p * 100) + "%";
+    sub.textContent = steps[Math.min(steps.length - 1, Math.floor(p * steps.length))];
+    if (p < 1) return;
+    clearInterval(timer);
+    const fade = setInterval(() => { audio.volume = Math.max(0, audio.volume - 0.1); if (audio.volume <= 0){ clearInterval(fade); audio.pause(); } }, 80);
+    loader.remove(); frame.style.display = "block"; exit.hidden = false;
+  }, 100);
+}
+
 /* ======== 7. THE DESKTOP  ======== */
 const imgOf = e => h("span", {class:"img", "aria-hidden":"true"}, e);
 const addIcon = (cls, emoji, label, onclick) => { const b = h("button", {class:cls, onclick, "aria-label":label}, imgOf(emoji), label); desk.append(b); return b; };
@@ -1071,7 +1178,7 @@ addIcon("icon", "📬", "Send to Lead Learners", () => makeWindow("send", "Send 
 lockBtn = addIcon("icon typing", "🔒", "Practice games", openLock);
 addIcon("icon corner left", "📝", "created by.txt", () => makeWindow("credits", "created by.txt",
   [h("pre", {class:"ascii"}, CREDITS_ART.join("\n")), ...CREDITS_TEXT.map(t => h("p", {class:"line"}, t))], {w:470}));
-addIcon("icon corner right", "🗑️", "Trash", () => {});
+addIcon("icon corner right", "🗑️", "Trash", trashClick);
 
 // Welcome window
 makeWindow("welcome", "Welcome", [h("p", {}, SITE.welcome),
