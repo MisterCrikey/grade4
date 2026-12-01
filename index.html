@@ -863,7 +863,7 @@ function openLock(){
   const err = h("p", {class:"terr", "aria-live":"polite"});
   const tryIt = () => {
     if (input.value.trim() === SITE.practicePassword){ open.lock.querySelector(".dot.x").click(); unlockGames(); }
-    else { err.textContent = "That is not the right password. Try again or ask Mr.Lucas."; input.value = ""; input.focus(); }
+    else { err.textContent = "That is not the right password, Bruh :S"; input.value = ""; input.focus(); }
   };
   input.addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); tryIt(); } });
   makeWindow("lock", "Practice games", [
