@@ -1111,14 +1111,14 @@ function openMouse(){
 }
 
 /* ======== 6d. SECRET AREA ======== */
-// Click the Trash 32 times -> type the arrow code -> 15 second loading screen -> the soundboard opens. Don't Listen to Theo's ideas. EVER
+// Click the Trash 10 times -> type the arrow code -> 15 second loading screen -> the soundboard opens. Don't Listen to Theo's ideas. EVER
 const SECRET = {
   url: "https://mrlucasfa.github.io/soundboard/",
   sound: "sounds/secret.mp3",        // plays (and loops) during the loading screen
-  seconds: 12,                       // how long the loading screen lasts
+  seconds: 14,                       // how long the loading screen lasts
   clicks: 10,                         // trash clicks needed
   clickGap: 2500,                    // ms allowed between trash clicks before the count starts over
-  code: ["ArrowUp","ArrowUp","ArrowLeft","ArrowRight","ArrowDown","ArrowLeft","ArrowRight","ArrowDown"]
+  code: ["ArrowDown","ArrowLeft","ArrowUp","ArrowRight","ArrowDown","ArrowUp","ArrowDown","ArrowUp"]
 };
 const ARROW = {ArrowUp:"↑", ArrowDown:"↓", ArrowLeft:"←", ArrowRight:"→"};
 let trashClicks = 0, trashTimer = null, secretKeyHandler = null;
