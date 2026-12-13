@@ -47,6 +47,7 @@ body.dragging{user-select:none}
   border:1px solid var(--blue-edge);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 4px 10px rgba(0,0,0,.35);transition:transform .15s}
 .icon:hover .img,.icon:focus-visible .img{transform:scale(1.08)}
 .icon:active .img{transform:scale(.96)}
+.icon.podcast .img{background:linear-gradient(#a8f0ff,#27b6e0 50%,#0f8fc0 51%,#27b6e0);border-color:#0a6f99}
 .icon.small{color:var(--text);text-shadow:none}
 .icon.small .img{width:56px;height:56px;font-size:28px;border-radius:15px}
 
@@ -1252,6 +1253,10 @@ SITE.folders.slice(0, 10).forEach((f, i) => addIcon("icon", f.icon, f.name, () =
 
 // Fixed icons
 addIcon("icon", "📓", "Investigation Journal", openJournal);
+
+// Shortcut to the Glorbic podcast site. It leaves the hub and loads in this same tab (no window, no new tab).
+const PODCAST_URL = "https://mistercrikey.github.io/Podcasts/";
+addIcon("icon podcast", "🎧", "Glorbic Podcasts", () => { window.location.href = PODCAST_URL; });
 
 // Opens the Google Form inside a window
 const SEND_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfCBtVAQn6WOL1j2Z15G1Uy09NFt2YpXUGGxBt77et6A-IUlQ/viewform";
