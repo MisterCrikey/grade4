@@ -1008,10 +1008,6 @@ function openMouse(){
   showStart();
 }
 
-/* ======== 6d. SOUNDBOARDS ======== */
-const SOUNDBOARD_URL = "https://mrlucasfa.github.io/soundboard/";
-function openSoundboard(){ window.open(SOUNDBOARD_URL, "_blank", "noopener"); }
-
 /* ======== 6d. SECRET AREA ======== */
 // Click the Trash 10 times -> type the arrow code -> 15 second loading screen -> the soundboard opens. Don't Listen to Theo's ideas. EVER
 const SECRET = {
@@ -1153,8 +1149,6 @@ const addIcon = (cls, emoji, label, onclick) => { const b = h("button", {class:c
 SITE.folders.slice(0, 10).forEach((f, i) => addIcon("icon", f.icon, f.name, () => openFolder(f, i)));
 
 // Fixed icons
-addIcon("icon", "🔊", "Soundboards", openSoundboard);
-
 // Shortcut to the Glorbic podcast site. It leaves the hub and loads in this same tab (no window, no new tab).
 const PODCAST_URL = "https://mistercrikey.github.io/Podcasts/";
 addIcon("icon podcast", "🎧", "Glorbic Podcasts", () => { window.location.href = PODCAST_URL; });
