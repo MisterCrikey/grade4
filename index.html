@@ -178,6 +178,66 @@ iframe{flex:1;width:100%;min-height:0;border:0;background:#fff}
 .xfill{height:100%;width:0;background:linear-gradient(var(--blue-1),var(--blue-3));transition:width .12s linear}
 .xmsg{margin:8px 0 0;text-align:center;color:var(--text-soft)}
 
+/* ===== SECRET AREA ===== */
+.scode{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 0}
+.sslot{width:52px;height:60px;display:grid;place-items:center;font-size:34px;font-weight:700;border-radius:12px;border:2px solid #9aa5b1;background:#f5f8fb;color:var(--text-soft);transition:all .12s}
+.sslot.on{background:linear-gradient(var(--blue-1),var(--blue-3));color:#fff;border-color:var(--blue-edge)}
+.scode.bad .sslot{border-color:#e5392b;background:#ffe0dc;color:#e5392b}
+.spad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,48px);gap:6px;justify-content:center;margin:0 auto}
+.spad .btn{display:grid;place-items:center;font-size:22px;padding:0}
+.spad .u{grid-column:2;grid-row:1}.spad .l{grid-column:1;grid-row:2}.spad .d{grid-column:2;grid-row:2}.spad .r{grid-column:3;grid-row:2}
+#secret{--rainbow:linear-gradient(90deg,#ff2d95,#ffd400,#2dff7a,#2de2ff,#8a4dff,#ff2d95);position:fixed;inset:0;z-index:100000;color:#fff;
+  background:radial-gradient(circle at 50% 40%,#2a0a4a,#05020f 70%)}
+.sload{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center}
+.sglow{margin:0;font:900 clamp(34px,9vw,92px)/1.1 var(--font);letter-spacing:.06em;color:transparent;background:var(--rainbow);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:sflow 3s linear infinite,sglow 1.6s ease-in-out infinite alternate}
+@keyframes sflow{to{background-position:200% 0}}
+@keyframes sglow{from{filter:drop-shadow(0 0 8px #ff2d95) drop-shadow(0 0 22px #8a4dff)}to{filter:drop-shadow(0 0 14px #2de2ff) drop-shadow(0 0 42px #ffd400)}}
+.sbar{width:min(560px,86vw);height:22px;border-radius:999px;border:2px solid rgba(255,255,255,.6);overflow:hidden;background:rgba(255,255,255,.1);box-shadow:0 0 24px rgba(138,77,255,.7)}
+.sfill{height:100%;width:0;background:var(--rainbow);background-size:200% 100%;animation:sflow 2s linear infinite}
+.spct{margin:0;font:700 28px var(--font)}
+.ssub{margin:0;font-size:17px;opacity:.8}
+#secret iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.sexit{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;gap:8px;z-index:2}
+
+/* ===== SECRET LOADING SCREEN: DANCING CAT ===== */
+.scatstage{position:relative;width:min(560px,86vw);height:178px;--roam:min(120px,26vw)}
+.scatmove{position:absolute;left:50%;bottom:0;width:140px;margin-left:-70px;animation:scatroam 6s ease-in-out infinite}
+.scatdance{transform-origin:50% 100%;animation:scathop .5s ease-in-out infinite alternate}
+.scatdance svg{width:140px;height:auto;display:block;filter:drop-shadow(0 0 12px rgba(255,255,255,.55))}
+@keyframes scatroam{
+  0%{transform:translateX(calc(var(--roam)*-1)) scaleX(1)}
+  49%{transform:translateX(var(--roam)) scaleX(1)}
+  50%{transform:translateX(var(--roam)) scaleX(-1)}
+  99%{transform:translateX(calc(var(--roam)*-1)) scaleX(-1)}
+  100%{transform:translateX(calc(var(--roam)*-1)) scaleX(1)}}
+@keyframes scathop{from{transform:translateY(0) rotate(-5deg) scale(1,.95)}to{transform:translateY(-18px) rotate(5deg) scale(.97,1.04)}}
+.c-head{transform-origin:100px 130px;animation:chead .5s ease-in-out infinite alternate}
+.c-earl{transform-origin:60px 55px;animation:cear .25s ease-in-out infinite alternate}
+.c-earr{transform-origin:140px 55px;animation:cear .25s ease-in-out infinite alternate-reverse}
+.c-eyes{transform-origin:100px 92px;animation:cblink 3s infinite}
+.c-tail{transform-origin:132px 190px;animation:ctail .4s ease-in-out infinite alternate}
+.c-arml{transform-origin:70px 150px;animation:carml .5s ease-in-out infinite alternate}
+.c-armr{transform-origin:130px 150px;animation:carmr .5s ease-in-out infinite alternate}
+.c-legl{transform-origin:82px 200px;animation:cleg .5s ease-in-out infinite alternate}
+.c-legr{transform-origin:118px 200px;animation:cleg .5s ease-in-out infinite alternate-reverse}
+@keyframes chead{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes cear{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes cblink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes ctail{from{transform:rotate(-15deg)}to{transform:rotate(20deg)}}
+@keyframes carml{from{transform:rotate(10deg)}to{transform:rotate(140deg)}}
+@keyframes carmr{from{transform:rotate(-140deg)}to{transform:rotate(-10deg)}}
+@keyframes cleg{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.scatsp{position:absolute;bottom:40px;font-size:26px;opacity:0;animation:sfloat 2.4s ease-out infinite;pointer-events:none}
+@keyframes sfloat{0%{transform:translateY(20px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translateY(-70px) rotate(25deg) scale(1.2);opacity:0}}
+.sjp{margin:0;font:900 clamp(26px,6.5vw,58px)/1.2 "Hiragino Maru Gothic ProN","Yu Gothic","Meiryo","Noto Sans JP",var(--font);letter-spacing:.04em}
+.sjp span{display:inline-block;text-shadow:0 0 10px currentColor;animation:srainbow 1.2s linear infinite,sblinkop .8s steps(1) infinite,sbounce .6s ease-in-out infinite alternate}
+@keyframes srainbow{0%{color:#ff2d95}20%{color:#ffd400}40%{color:#2dff7a}60%{color:#2de2ff}80%{color:#8a4dff}100%{color:#ff2d95}}
+@keyframes sblinkop{0%,49%{opacity:1}50%,100%{opacity:.25}}
+@keyframes sbounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.swelcome{margin:0;font-size:clamp(16px,3.5vw,22px);font-weight:700;text-shadow:0 0 12px #8a4dff;animation:swpulse 1.4s ease-in-out infinite alternate}
+@keyframes swpulse{from{opacity:.6}to{opacity:1}}
+
 /* ===== DOCK ===== */
 #dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;padding:10px 16px;max-width:94vw;overflow-x:auto;z-index:9998;
   border-radius:22px;border:1px solid rgba(255,255,255,.7);background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.25));
@@ -952,6 +1012,139 @@ function openMouse(){
 const SOUNDBOARD_URL = "https://mrlucasfa.github.io/soundboard/";
 function openSoundboard(){ window.open(SOUNDBOARD_URL, "_blank", "noopener"); }
 
+/* ======== 6d. SECRET AREA ======== */
+// Click the Trash 10 times -> type the arrow code -> 15 second loading screen -> the soundboard opens. Don't Listen to Theo's ideas. EVER
+const SECRET = {
+  url: "https://mrlucasfa.github.io/soundboard/",
+  sound: "sounds/secret.mp3",        // plays (and loops) during the loading screen
+  seconds: 14,                       // how long the loading screen lasts
+  clicks: 10,                         // trash clicks needed
+  clickGap: 2500,                    // ms allowed between trash clicks before the count starts over
+  code: ["ArrowDown","ArrowLeft","ArrowUp","ArrowRight","ArrowDown","ArrowUp","ArrowDown","ArrowUp"]
+};
+const ARROW = {ArrowUp:"↑", ArrowDown:"↓", ArrowLeft:"←", ArrowRight:"→"};
+let trashClicks = 0, trashTimer = null, secretKeyHandler = null;
+
+function trashClick(){
+  trashClicks++;
+  clearTimeout(trashTimer);
+  trashTimer = setTimeout(() => { trashClicks = 0; }, SECRET.clickGap);
+  if (trashClicks >= SECRET.clicks){ trashClicks = 0; clearTimeout(trashTimer); openSecretCode(); }
+}
+
+function openSecretCode(){
+  if (open.secretcode){ makeWindow("secretcode", "Secret", [], {}); return; }
+  if (secretKeyHandler) document.removeEventListener("keydown", secretKeyHandler);
+  let pos = 0;
+  const row = h("div", {class:"scode", style:"min-height:72px", "aria-label":"Secret code"});
+  const msg = h("p", {class:"tmsg", "aria-live":"polite"}, "Type the secret code with your arrow keys.");
+  // the code is never shown: one dot appears for each correct key, like a password box
+  const paint = () => row.replaceChildren(...Array.from({length:pos}, () => h("span", {class:"sslot on"}, "●")));
+  const press = key => {
+    if (!ARROW[key]) return;
+    if (key === SECRET.code[pos]){
+      pos++; paint(); row.classList.remove("bad");
+      msg.className = "tmsg"; msg.textContent = "Keep going…";
+      if (pos === SECRET.code.length){
+        document.removeEventListener("keydown", secretKeyHandler); secretKeyHandler = null;
+        open.secretcode.querySelector(".dot.x").click();
+        startSecret();                                   // runs inside the key press, so the browser allows the sound
+      }
+    } else {
+      pos = 0; row.classList.add("bad"); row.replaceChildren(h("span", {class:"sslot"}, "✕"));
+      msg.className = "tmsg warn"; msg.textContent = "Wrong key! Start again from the beginning.";
+      setTimeout(() => { row.classList.remove("bad"); if (pos === 0) paint(); }, 600);
+    }
+  };
+  const padBtn = (cls, key) => h("button", {class:"btn light " + cls, "aria-label":key, onclick:() => press(key)}, ARROW[key]);
+  const pad = h("div", {class:"spad"}, padBtn("u", "ArrowUp"), padBtn("l", "ArrowLeft"), padBtn("d", "ArrowDown"), padBtn("r", "ArrowRight"));
+  secretKeyHandler = e => {
+    if (!open.secretcode){ document.removeEventListener("keydown", secretKeyHandler); secretKeyHandler = null; return; }
+    if (open.secretcode.hidden || !ARROW[e.key] || e.repeat) return;
+    e.preventDefault(); press(e.key);
+  };
+  document.addEventListener("keydown", secretKeyHandler);
+  makeWindow("secretcode", "🔐 Secret", [
+    h("p", {class:"big", style:"padding:0"}, "🔐 Enter the secret code"),
+    h("p", {class:"soft", style:"text-align:center;margin:0"}, "Use the arrow keys on your keyboard."),
+    row, msg,
+    h("p", {class:"soft", style:"text-align:center;font-size:14px;margin:0"}, "No keyboard? Use these buttons:"), pad
+  ], {w:480, center:true});
+}
+
+/* ---- the dancing chibi cat + blinking Japanese text for the loading screen ---- */
+function catSVG(){
+  const S = 'fill="#fff3e6" stroke="#3b2a3a" stroke-width="3" stroke-linejoin="round"';
+  return `<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A dancing chibi cat">
+  <g class="c-tail"><path d="M132 190 C175 195 185 150 165 135" fill="none" stroke="#3b2a3a" stroke-width="16" stroke-linecap="round"/>
+    <path d="M132 190 C175 195 185 150 165 135" fill="none" stroke="#fff3e6" stroke-width="10" stroke-linecap="round"/></g>
+  <g class="c-legl"><ellipse cx="82" cy="205" rx="14" ry="9" ${S}/></g>
+  <g class="c-legr"><ellipse cx="118" cy="205" rx="14" ry="9" ${S}/></g>
+  <ellipse cx="100" cy="168" rx="30" ry="32" ${S}/>
+  <ellipse cx="100" cy="176" rx="16" ry="18" fill="#ffd9e6"/>
+  <g class="c-arml"><ellipse cx="68" cy="162" rx="9" ry="17" transform="rotate(20 68 162)" ${S}/></g>
+  <g class="c-armr"><ellipse cx="132" cy="162" rx="9" ry="17" transform="rotate(-20 132 162)" ${S}/></g>
+  <g class="c-head">
+    <g class="c-earl"><path d="M48 62 L44 14 L90 42 Z" ${S}/><path d="M55 54 L53 28 L78 42 Z" fill="#ffb3cc"/></g>
+    <g class="c-earr"><path d="M152 62 L156 14 L110 42 Z" ${S}/><path d="M145 54 L147 28 L122 42 Z" fill="#ffb3cc"/></g>
+    <ellipse cx="100" cy="88" rx="60" ry="50" ${S}/>
+    <path d="M100 40 L100 54 M87 42 L90 54 M113 42 L110 54" stroke="#ffb066" stroke-width="4" stroke-linecap="round"/>
+    <g class="c-eyes">
+      <ellipse cx="74" cy="92" rx="12" ry="15" fill="#2b1b3a"/><ellipse cx="74" cy="98" rx="8" ry="7" fill="#6a4cff" opacity=".8"/>
+      <circle cx="70" cy="85" r="5" fill="#fff"/><circle cx="79" cy="100" r="2.5" fill="#fff"/>
+      <ellipse cx="126" cy="92" rx="12" ry="15" fill="#2b1b3a"/><ellipse cx="126" cy="98" rx="8" ry="7" fill="#6a4cff" opacity=".8"/>
+      <circle cx="122" cy="85" r="5" fill="#fff"/><circle cx="131" cy="100" r="2.5" fill="#fff"/>
+    </g>
+    <ellipse cx="52" cy="108" rx="9" ry="5" fill="#ff9ec0" opacity=".75"/><ellipse cx="148" cy="108" rx="9" ry="5" fill="#ff9ec0" opacity=".75"/>
+    <path d="M96 104 L104 104 L100 109 Z" fill="#ff7aa5"/>
+    <path d="M100 109 Q94 118 88 111 M100 109 Q106 118 112 111" fill="none" stroke="#3b2a3a" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M38 98 L16 94 M38 106 L16 108 M162 98 L184 94 M162 106 L184 108" stroke="#3b2a3a" stroke-width="2" stroke-linecap="round"/>
+  </g></svg>`;
+}
+function catScene(){
+  const stage = h("div", {class:"scatstage"});
+  ["✨","🎵","💖","⭐","🎶","✨"].forEach((s, i) =>
+    stage.append(h("span", {class:"scatsp", "aria-hidden":"true", style:"left:" + (8 + i * 16) + "%;animation-delay:" + (i * .4) + "s"}, s)));
+  const dance = h("div", {class:"scatdance"}); dance.innerHTML = catSVG();
+  stage.append(h("div", {class:"scatmove"}, dance));
+  return stage;
+}
+function jpText(){
+  const txt = "ラザニアが大好きです!!";
+  const p = h("p", {class:"sjp", "aria-label":txt});
+  [...txt].forEach((c, i) => p.append(h("span", {"aria-hidden":"true", style:"animation-delay:" + (-i * .15) + "s," + (-i * .1) + "s," + (-i * .07) + "s"}, c)));
+  return p;
+}
+
+function startSecret(){
+  const total = SECRET.seconds * 1000;
+  const audio = new Audio(SECRET.sound); audio.loop = true; audio.play().catch(() => {});
+  // the soundboard loads quietly in the background while the loading screen runs
+  const frame = h("iframe", {src:SECRET.url, title:"Secret soundboard", allow:"autoplay; fullscreen", referrerpolicy:"no-referrer", style:"display:none"});
+  const fill = h("div", {class:"sfill"}), pct = h("p", {class:"spct"}, "0%"), sub = h("p", {class:"ssub", "aria-live":"polite"}, "Unlocking…");
+  const loader = h("div", {class:"sload"}, h("p", {class:"sglow"}, "SECRET ACTIVATED"), catScene(), jpText(),
+    h("p", {class:"swelcome"}, "This is a secret zone, I’m amazed you got here."),
+    h("div", {class:"sbar"}, fill), pct, sub);
+  // both buttons are visible from the start, during loading and after
+  const exit = h("div", {class:"sexit"},
+    h("button", {class:"btn light", onclick:() => window.open(SECRET.url, "_blank", "noopener")}, "Open in new tab ↗"),
+    h("button", {class:"btn", onclick:() => { clearInterval(timer); audio.pause(); frame.src = "about:blank"; ov.remove(); }}, "✕ Exit secret"));
+  const ov = h("div", {id:"secret", role:"dialog", "aria-label":"Secret area"}, loader, frame, exit);
+  document.body.append(ov);
+
+  const steps = ["Unlocking…", "Decrypting secrets…", "Warming up the speakers…", "Almost there…"];
+  const t0 = Date.now();
+  const timer = setInterval(() => {
+    const p = Math.min(1, (Date.now() - t0) / total);
+    fill.style.width = (p * 100) + "%"; pct.textContent = Math.floor(p * 100) + "%";
+    sub.textContent = steps[Math.min(steps.length - 1, Math.floor(p * steps.length))];
+    if (p < 1) return;
+    clearInterval(timer);
+    const fade = setInterval(() => { audio.volume = Math.max(0, audio.volume - 0.1); if (audio.volume <= 0){ clearInterval(fade); audio.pause(); } }, 80);
+    loader.remove(); frame.style.display = "block";
+  }, 100);
+}
+
 /* ======== 7. THE DESKTOP  ======== */
 const imgOf = e => h("span", {class:"img", "aria-hidden":"true"}, e);
 const addIcon = (cls, emoji, label, onclick) => { const b = h("button", {class:cls, onclick, "aria-label":label}, imgOf(emoji), label); desk.append(b); return b; };
@@ -970,7 +1163,7 @@ addIcon("icon podcast", "🎧", "Glorbic Podcasts", () => { window.location.href
 practiceBtn = addIcon("icon typing", "📁", "Practice games", openPracticeFolder);
 addIcon("icon corner left", "📝", "created by.txt", () => makeWindow("credits", "created by.txt",
   [h("pre", {class:"ascii"}, CREDITS_ART.join("\n")), ...CREDITS_TEXT.map(t => h("p", {class:"line"}, t))], {w:470}));
-addIcon("icon corner right", "🗑️", "Trash", () => makeWindow("trash", "Trash", [h("div", {class:"holder"}, h("p", {class:"big"}, "🗑️"), h("p", {}, "The Trash is empty."))], {viewer:true, w:360, h:240}));
+addIcon("icon corner right", "🗑️", "Trash", trashClick);
 
 // Welcome window
 makeWindow("welcome", "Welcome", [h("p", {}, SITE.welcome),
